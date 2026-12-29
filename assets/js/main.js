@@ -63,9 +63,8 @@
    */
   const preloader = document.querySelector('#preloader');
   if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
+    // The page is ready here, so do not wait for every image to finish
+    preloader.remove();
   }
 
   /**
