@@ -257,7 +257,7 @@
 
           <!-- Right: Form -->
           <div class="col-lg-7">
-            <form id="contact-form" action="forms/contact.php" method="post" class="contact-form" novalidate>
+            <form id="contact-form" class="contact-form" novalidate>
               <div class="row g-3">
                 <div class="col-md-6">
                   <div class="form-floating">
@@ -297,8 +297,7 @@
                   <div class="status" id="form-status" role="status" aria-live="polite"></div>
                   <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-gradient">
-                      <span class="spinner-border spinner-border-sm me-2 d-none" id="btn-spinner" role="status" aria-hidden="true"></span>
-                      Send Message
+                      Open in Email App
                     </button>
                     <a class="btn btn-outline-ink" href="mailto:w4s.tila@gmail.com?subject=Project%20Inquiry%20from%20Portfolio&body=Hi%20Tila%2C%0A%0A">
                       Or email directly
@@ -382,44 +381,21 @@
       e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // AJAX form submit (keeps PHP fallback)
+    // The site is static, so the form opens the visitor's email app with the message filled in
     (function () {
       const form = document.getElementById('contact-form');
       if (!form) return;
       const status = document.getElementById('form-status');
-      const spinner = document.getElementById('btn-spinner');
 
-      form.addEventListener('submit', async (e) => {
-        // Honeypot
-        const hp = form.querySelector('input[name="company"]');
-        if (hp && hp.value) { e.preventDefault(); return; }
-
-        if (!window.fetch) return; // fallback to normal POST
+      form.addEventListener('submit', (e) => {
         e.preventDefault();
-        status.textContent = '';
-        spinner?.classList.remove('d-none');
+        if (form.company.value) return; // spam trap
+        if (!form.checkValidity()) { form.reportValidity(); return; }
 
-        const formData = new FormData(form);
-
-        try {
-          const res = await fetch(form.action || 'forms/contact.php', {
-            method: 'POST',
-            body: new URLSearchParams([...formData]),
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
-          });
-
-          const ok = res.ok;
-          if (ok) {
-            status.innerHTML = '<span class="text-success"><i class="bi bi-check-circle me-1"></i> Your message has been sent. Thank you!</span>';
-            form.reset();
-          } else {
-            status.innerHTML = '<span class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i> Failed to send. Please email me directly.</span>';
-          }
-        } catch (err) {
-          status.innerHTML = '<span class="text-danger"><i class="bi bi-wifi-off me-1"></i> Network error. Try again or email me directly.</span>';
-        } finally {
-          spinner?.classList.add('d-none');
-        }
+        const v = (n) => form.elements[n].value.trim();
+        const body = `${v('message')}\n\n${v('name')}\n${v('email')}`;
+        window.location.href = `mailto:w4s.tila@gmail.com?subject=${encodeURIComponent(v('subject'))}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Your email app should open with the message ready. If it does not, please email w4s.tila@gmail.com.';
       });
     })();
   </script>
