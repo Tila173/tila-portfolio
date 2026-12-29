@@ -191,7 +191,6 @@
       const params = new URLSearchParams(location.search);
       const id = params.get('id') || 'quora'; // default to quora if missing
 
-      // 👉 Replace image paths with your real screenshots later.
       //    Keep 2–4 images per project; Swiper will loop them.
       const DB = {
         "quora": {
@@ -252,115 +251,109 @@
 
         "email-spam-filter": {
           title: "Email Spam Filtering",
-          tagline: "Binary classifier for spam vs ham with explainable tokens.",
+          tagline: "An LSTM network that separates spam from real email.",
           images: [
-            "assets/img/portfolio/email-spam-filter-1.jpg",
-            "assets/img/portfolio/email-spam-filter-2.jpg",
-            "assets/img/portfolio/email-spam-filter-3.jpg"
+            "assets/img/masonry-portfolio/email-spam-filter.jpg",
+            "assets/img/portfolio/email-spam-filter-results.jpg"
           ],
-          info: { category:"Applied AI", client:"—", date:"2025", url:"#", urlLabel:"Repository" },
-          lead: "Filters unsolicited emails using TF-IDF + Naive Bayes with threshold tuning and interpretable top features.",
-          chips: ["TF-IDF","Naive Bayes","ROC-AUC","Thresholding"],
+          info: { category:"Applied AI", client:"NLP internship project", date:"August 2024", url:"https://github.com/Tila173/CodexCue_NLP_Internship/tree/main/email_spam_classifier", urlLabel:"Open Repository on GitHub" },
+          lead: "Classifies an email as spam or not spam with an LSTM network and Word2Vec embeddings trained on the same emails. A Streamlit app shows the result with a confidence score.",
+          chips: ["LSTM", "Word2Vec", "TensorFlow / Keras", "Streamlit", "Plotly"],
           grid: [
-            {h:"Dataset", html:"<p>SpamAssassin / Enron email subsets.</p>"},
-            {h:"Pipeline", html:"<ol><li>Tokenization</li><li>TF-IDF</li><li>Naive Bayes + threshold</li></ol>"},
-            {h:"Evaluation", html:"<p>Precision-Recall, ROC-AUC, confusion matrix.</p>"},
-            {h:"Use cases", html:"<p>Inbox hygiene, phishing pre-filtering.</p>"}
+            {h:"Dataset", html:"<p>83,448 labelled emails, about 53% spam. 80% for training and 20% for testing.</p>"},
+            {h:"Pipeline", html:"<ol><li>Clean the text and remove stop words</li><li>Train Word2Vec embeddings (100 dimensions)</li><li>Train an LSTM with 128 units for 5 epochs</li></ol>"},
+            {h:"Results", html:"<p>99.00% accuracy on the test set and 98.96% on validation.</p>"},
+            {h:"App", html:"<p>Streamlit page with a confidence gauge, word cloud, history and downloadable report.</p>"}
           ]
         },
 
         "sentiment-analysis": {
           title: "Sentiment Analysis",
-          tagline: "Classify sentiment (positive / negative / neutral).",
+          tagline: "Positive or negative? One simple method, tested on reviews and on tweets.",
           images: [
-            "assets/img/portfolio/sentiment-analysis-1.jpg",
-            "assets/img/portfolio/sentiment-analysis-2.jpg",
-            "assets/img/portfolio/sentiment-analysis-3.jpg"
+            "assets/img/masonry-portfolio/sentiment-analysis.jpg",
+            "assets/img/portfolio/sentiment-analysis-results.jpg"
           ],
-          info: { category:"Applied AI", client:"—", date:"2025", url:"#", urlLabel:"Repository" },
-          lead: "Predicts sentiment across domains using fine-tuned transformers with stratified evaluation.",
-          chips: ["BERT/RoBERTa","3-class","F1-score","HuggingFace"],
+          info: { category:"Applied AI", client:"NLP internship projects", date:"April to September 2024", url:"https://github.com/Tila173/PAISOL/blob/main/PAISOL_TaskNo_1.ipynb", urlLabel:"Open Yelp Notebook on GitHub" },
+          lead: "Predicts whether a text is positive or negative with TF-IDF features and Logistic Regression. The same method was trained on Yelp reviews and on Twitter data.",
+          chips: ["TF-IDF", "Logistic Regression", "NLTK", "scikit-learn"],
           grid: [
-            {h:"Dataset", html:"<p>IMDB, Amazon reviews, domain blends.</p>"},
-            {h:"Pipeline", html:"<ol><li>Preprocess</li><li>Fine-tune transformer</li><li>Evaluate/Calibrate</li></ol>"},
-            {h:"Evaluation", html:"<p>Macro F1, per-class metrics.</p>"},
-            {h:"Use cases", html:"<p>Feedback mining, brand monitoring.</p>"}
+            {h:"Datasets", html:"<p>Yelp Review Polarity (560,000 reviews) and 1.6 million tweets. 20% of each was kept for testing.</p>"},
+            {h:"Pipeline", html:"<ol><li>Clean, remove stop words and lemmatize</li><li>TF-IDF on single words and word pairs</li><li>Logistic Regression</li></ol>"},
+            {h:"Results", html:"<p>Yelp: 93.3% accuracy on 112,000 unseen reviews. Twitter: 79.6% on 320,000 unseen tweets.</p>"},
+            {h:"Twitter version", html:"<p>Short, informal tweets are harder than full reviews. <a href=\"https://github.com/Tila173/CodexCue_NLP_Internship/tree/main/sentiment_analysis\" target=\"_blank\" rel=\"noopener noreferrer\">See the code</a>.</p>"}
           ]
         },
 
         "keyword-extractor": {
           title: "Keyword Extractor",
-          tagline: "Unsupervised keyphrase extraction for quick tagging.",
+          tagline: "Finds the key phrases in an article or research paper.",
           images: [
-            "assets/img/portfolio/keyword-extractor-1.jpg",
-            "assets/img/portfolio/keyword-extractor-2.jpg",
-            "assets/img/portfolio/keyword-extractor-3.jpg"
+            "assets/img/masonry-portfolio/keyword-extractor.jpg",
+            "assets/img/portfolio/keyword-extractor-results.jpg"
           ],
-          info: { category:"Applied AI", client:"—", date:"2025", url:"#", urlLabel:"Repository" },
-          lead: "Extracts salient keyphrases via YAKE/RAKE/KeyBERT to speed up cataloging and discovery.",
-          chips: ["YAKE","RAKE","KeyBERT","Unsupervised"],
+          info: { category:"Applied AI", client:"NLP internship project", date:"September 2024", url:"https://github.com/Tila173/CodexCue_NLP_Internship/tree/main/keyword_extraction", urlLabel:"Open Repository on GitHub" },
+          lead: "Scores every word and two-word phrase in a document with TF-IDF and returns the most important ones.",
+          chips: ["TF-IDF", "CountVectorizer", "NLTK", "Streamlit"],
           grid: [
-            {h:"Dataset", html:"<p>Docs/Articles/Reports (various domains).</p>"},
-            {h:"Pipeline", html:"<ol><li>Normalize</li><li>Candidate phrases</li><li>Score & deduplicate</li></ol>"},
-            {h:"Evaluation", html:"<p>Precision@k, overlap with gold keyphrases.</p>"},
-            {h:"Use cases", html:"<p>Auto-tagging, search boost, faceted nav.</p>"}
+            {h:"Dataset", html:"<p>7,241 research papers with titles, abstracts and full text.</p>"},
+            {h:"Pipeline", html:"<ol><li>Clean and lemmatize the text</li><li>Count the 6,000 most frequent words and phrases</li><li>Rank them by TF-IDF score</li></ol>"},
+            {h:"Example", html:"<p>For a paper on matrix factorization, the top phrases were <em>update rule</em>, <em>auxiliary</em> and <em>matrix factorization</em>.</p>"},
+            {h:"Use cases", html:"<p>Tagging documents, improving search and quick summaries.</p>"}
           ]
         },
 
         "fake-news-detection": {
           title: "Fake News Detection",
-          tagline: "Detect misinformation using linguistic features and embeddings.",
+          tagline: "Seven machine learning models compared on real and fake news.",
           images: [
-            "assets/img/portfolio/fake-news-detection-1.jpg",
-            "assets/img/portfolio/fake-news-detection-2.jpg",
-            "assets/img/portfolio/fake-news-detection-3.jpg"
+            "assets/img/masonry-portfolio/fake-news-detection.jpg",
+            "assets/img/portfolio/fake-news-detection-results.jpg"
           ],
-          info: { category:"Applied AI", client:"—", date:"2025", url:"#", urlLabel:"Repository" },
-          lead: "Flags misinformation with transformer features and robust cross-source evaluation.",
-          chips: ["Transformers","NLP","Cross-domain","Calibration"],
+          info: { category:"Applied AI", client:"Code and dataset on GitHub", date:"December 2023", url:"https://github.com/Tila173/Fake-News-Detection", urlLabel:"Open Repository on GitHub" },
+          lead: "Labels news as real or fake using TF-IDF features, and compares seven classic machine learning models on the same dataset.",
+          chips: ["TF-IDF", "SVM", "Logistic Regression", "Random Forest", "scikit-learn"],
           grid: [
-            {h:"Dataset", html:"<p>LIAR / FNC / COVID-news blends.</p>"},
-            {h:"Pipeline", html:"<ol><li>Clean/normalize</li><li>Embedding</li><li>Classifier + calibration</li></ol>"},
-            {h:"Evaluation", html:"<p>Macro F1, AUROC, source transfer.</p>"},
-            {h:"Use cases", html:"<p>Fact-checking assist, content moderation.</p>"}
+            {h:"Dataset", html:"<p>4,009 labelled news articles. The data file is in the repository.</p>"},
+            {h:"Pipeline", html:"<ol><li>Clean the text</li><li>TF-IDF on words and short phrases</li><li>Train and compare seven models</li></ol>"},
+            {h:"Results", html:"<p>SVM 88.2%, Logistic Regression 84.8%, Random Forest and Decision Tree 83.0%, Naive Bayes 82.7%.</p>"},
+            {h:"Note on testing", html:"<p>SVM was tested on 25% of the data and the other models on 30%, so small differences between them are not exact.</p>"}
           ]
         },
 
         "bbc-news-classification": {
-          title: "News Classification (BBC Dataset)",
-          tagline: "Topic classification on BBC (business, entertainment, politics, sport, tech).",
+          title: "News Classification (BBC)",
+          tagline: "Sorts BBC articles into business, entertainment, politics, sport and tech.",
           images: [
-            "assets/img/portfolio/bbc-news-classification-1.jpg",
-            "assets/img/portfolio/bbc-news-classification-2.jpg",
-            "assets/img/portfolio/bbc-news-classification-3.jpg"
+            "assets/img/masonry-portfolio/bbc-news-classification.jpg",
+            "assets/img/portfolio/bbc-news-classification-results.jpg"
           ],
-          info: { category:"Applied AI", client:"—", date:"2025", url:"#", urlLabel:"Repository" },
-          lead: "Classifies BBC news into five categories using SVM baseline and a fine-tuned transformer.",
-          chips: ["BBC Dataset","SVM","BERT","Evaluation"],
+          info: { category:"Applied AI", client:"atomcamp training project", date:"July 2024", url:"https://github.com/Tila173/nlp-tasks-solutions/tree/main/bbc-news-classifiers", urlLabel:"Open Repository on GitHub" },
+          lead: "Compares seven classic machine learning models on BBC news. The simplest one, Naive Bayes, was the most accurate.",
+          chips: ["Naive Bayes", "N-grams", "CountVectorizer", "scikit-learn"],
           grid: [
-            {h:"Dataset", html:"<p>BBC news classification dataset.</p>"},
-            {h:"Pipeline", html:"<ol><li>TF-IDF + SVM baseline</li><li>Transformer fine-tune</li><li>Compare</li></ol>"},
-            {h:"Evaluation", html:"<p>Accuracy, macro F1, confusion matrix.</p>"},
-            {h:"Use cases", html:"<p>News routing, topic analytics.</p>"}
+            {h:"Dataset", html:"<p>1,490 BBC articles in five topics. 298 were kept for testing.</p>"},
+            {h:"Pipeline", html:"<ol><li>Clean, stem and lemmatize the text</li><li>Count single words, pairs and triples</li><li>Train and compare seven models</li></ol>"},
+            {h:"Results", html:"<p>Naive Bayes 98%, Gradient Boosting 97%, Logistic Regression 96%, SVM 95%. KNN was the weakest at 40%.</p>"},
+            {h:"Use cases", html:"<p>Sending news to the right section and tracking topics.</p>"}
           ]
         },
 
         "student-adaptability-prediction": {
           title: "Student Adaptability Prediction",
-          tagline: "Predict adaptability using behavioral and academic features.",
+          tagline: "How well will a student adapt to online classes?",
           images: [
-            "assets/img/portfolio/student-adaptability-prediction-1.jpg",
-            "assets/img/portfolio/student-adaptability-prediction-2.jpg",
-            "assets/img/portfolio/student-adaptability-prediction-3.jpg"
+            "assets/img/masonry-portfolio/student-adaptability-prediction.jpg",
+            "assets/img/portfolio/student-adaptability-prediction-results.jpg"
           ],
-          info: { category:"Research", client:"—", date:"2025", url:"#", urlLabel:"Paper / Code" },
-          lead: "Models adaptability from behavioral indicators using interpretable tabular ML and SHAP.",
-          chips: ["XGBoost","EDA","SHAP","Tabular ML"],
+          info: { category:"Research", client:"atomcamp training project", date:"May 2024", url:"https://github.com/Tila173/Online-Education-Adaptability-Analysis", urlLabel:"Open Repository on GitHub" },
+          lead: "Predicts a low, moderate or high level of adaptability to online education, and compares KNN with Decision Trees.",
+          chips: ["Decision Tree", "KNN", "EDA", "scikit-learn"],
           grid: [
-            {h:"Dataset", html:"<p>Institutional behavioral/academic logs.</p>"},
-            {h:"Pipeline", html:"<ol><li>EDA/Cleaning</li><li>Feature engineering</li><li>Model + SHAP</li></ol>"},
-            {h:"Evaluation", html:"<p>ROC-AUC, PR-AUC, calibration.</p>"},
-            {h:"Use cases", html:"<p>Early alerts, counseling support.</p>"}
+            {h:"Dataset", html:"<p>Survey of 1,205 students with 13 features, such as age, internet type, device and financial condition.</p>"},
+            {h:"Pipeline", html:"<ol><li>Explore and encode the data</li><li>Scale the features</li><li>Train KNN and Decision Trees</li></ol>"},
+            {h:"Results", html:"<p>Decision Tree 88.0%, KNN 85.1%, tested on 241 students.</p>"},
+            {h:"Weak point", html:"<p>Only 23 test students had high adaptability, and the Decision Tree found 65% of them.</p>"}
           ]
         },
 
